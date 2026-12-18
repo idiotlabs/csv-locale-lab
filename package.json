@@ -1,0 +1,39 @@
+{
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/idiotlabs/csv-locale-lab.git"
+  },
+  "bugs": {
+    "url": "https://github.com/idiotlabs/csv-locale-lab/issues"
+  },
+  "homepage": "https://github.com/idiotlabs/csv-locale-lab#readme",
+  "author": "idiotlabs",
+  "name": "csv-locale-lab",
+  "version": "0.1.0",
+  "description": "Reproducible CSV encoding and locale fixtures for import tests",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./fixtures/*": "./fixtures/*"
+  },
+  "files": [
+    "src",
+    "fixtures",
+    "examples",
+    "tools",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js && python3 tools/generate.py --check && python3 examples/verify.py",
+    "generate": "python3 tools/generate.py"
+  },
+  "dependencies": {
+    "iconv-lite": "0.6.3"
+  }
+}

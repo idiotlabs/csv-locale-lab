@@ -1,5 +1,7 @@
 # CSV Locale Lab
 
+[Open the live CSV tool](https://idiotlabs.github.io/oss-tools/csv/)
+
 [![npm version](https://img.shields.io/npm/v/csv-locale-lab.svg)](https://www.npmjs.com/package/csv-locale-lab)
 [![CI](https://github.com/idiotlabs/csv-locale-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/idiotlabs/csv-locale-lab/actions/workflows/ci.yml)
 

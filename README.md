@@ -1,20 +1,36 @@
 # CSV Locale Lab
 
+[![npm version](https://img.shields.io/npm/v/csv-locale-lab.svg)](https://www.npmjs.com/package/csv-locale-lab)
+[![CI](https://github.com/idiotlabs/csv-locale-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/idiotlabs/csv-locale-lab/actions/workflows/ci.yml)
+
+```sh
+npm install -D csv-locale-lab csv-parse papaparse
+```
+
 Synthetic CSV bytes and expected cells for testing importers across encodings and delimiters. The package includes 15 reproducible cases covering UTF-8 with BOM, CP949, CP932, Windows-1256 and UTF-16LE. Cases include semicolons, quoted fields, and embedded line breaks.
 
-## Install from GitHub
+## Test CP949 and Shift JIS CSV imports
 
-```sh
-npm install github:idiotlabs/csv-locale-lab#v0.1.0
+Use the declared encoding and delimiter from your import contract. Decode the fixture bytes before passing them to your parser.
+
+```js
+import assert from 'node:assert/strict';
+import { parse } from 'csv-parse/sync';
+import Papa from 'papaparse';
+import { decodeCsv, loadFixtures } from 'csv-locale-lab';
+
+for (const { id, bytes, encoding, delimiter, expected } of await loadFixtures()) {
+  const text = decodeCsv(bytes, encoding);
+  assert.deepEqual(parse(text, { delimiter }), expected, id);
+  const result = Papa.parse(text, { delimiter, skipEmptyLines: true });
+  assert.deepEqual(result.errors, [], id);
+  assert.deepEqual(result.data, expected, id);
+}
 ```
 
-## Install and use
+Save as an `.mjs` file and run with Node.js. The [runnable example](examples/parse-with-libraries.js) checks all 15 cases. Replace either parser call with your own importer and keep the expected-cell assertions.
 
-Install the package from a local checkout or a packed tarball:
-
-```sh
-npm install /path/to/csv-locale-lab
-```
+## Built-in parser
 
 ```js
 import { loadFixtures, parseCsv } from 'csv-locale-lab';
@@ -27,7 +43,7 @@ for (const { id, bytes, encoding, delimiter, expected } of await loadFixtures())
 
 `loadFixtures()` returns an array of `{ id, encoding, delimiter, bytes, expected }`. `bytes` is a Node Buffer and `expected` is a two dimensional array of strings. Use the bytes and expected cells to test your own importer. `decodeCsv(bytes, encoding)` and `parseCsv(bytes, { encoding, delimiter })` are also exported. Encoding must be explicit. The default delimiter is a comma. Malformed quotes and invalid encoded bytes are rejected.
 
-For Python, run `python3 examples/verify.py` in the checkout. It reads the same files with the standard library `csv` module and the declared codecs.
+For a checkout, run `npm ci` and `npm run example:parsers` to execute the integration example. For Python, run `python3 examples/verify.py` in the checkout. It reads the same files with the standard library `csv` module and the declared codecs.
 
 ## Scope
 

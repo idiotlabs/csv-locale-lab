@@ -9,8 +9,8 @@
   "homepage": "https://github.com/idiotlabs/csv-locale-lab#readme",
   "author": "idiotlabs",
   "name": "csv-locale-lab",
-  "version": "0.1.0",
-  "description": "Reproducible CSV encoding and locale fixtures for import tests",
+  "version": "0.1.1",
+  "description": "CSV encoding test fixtures for CP949, Shift JIS and other locale-sensitive imports",
   "type": "module",
   "main": "./src/index.js",
   "exports": {
@@ -30,10 +30,24 @@
   },
   "license": "MIT",
   "scripts": {
-    "test": "node --test test/*.test.js && python3 tools/generate.py --check && python3 examples/verify.py",
-    "generate": "python3 tools/generate.py"
+    "test": "node --test test/*.test.js && python3 tools/generate.py --check && python3 examples/verify.py && npm run example:parsers",
+    "generate": "python3 tools/generate.py",
+    "example:parsers": "node examples/parse-with-libraries.js"
   },
   "dependencies": {
     "iconv-lite": "0.6.3"
+  },
+  "keywords": [
+    "csv",
+    "cp949",
+    "shift-jis",
+    "csv-parse",
+    "test-fixtures",
+    "encoding",
+    "papaparse"
+  ],
+  "devDependencies": {
+    "csv-parse": "6.2.1",
+    "papaparse": "5.7.2"
   }
 }
